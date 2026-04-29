@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LearnFlow — Online Learning Platform</title>
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1e293b;background:#f8fafc;line-height:1.5;overflow-x:hidden}
+a{color:#6366f1;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,select,textarea{font-family:inherit;outline:none}
+.hidden{display:none!important}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+
+/* ═══════════════════════════════════════
+   LANDING PAGE
+═══════════════════════════════════════ */
+#landing-page{background:#0f172a;color:#fff;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:float 8s ease-in-out infinite;pointer-events:none}
+.blob-1{width:600px;height:600px;background:radial-gradient(circle,#6366f1,#8b5cf6);top:-200px;left:-200px;animation-delay:0s}
+.blob-2{width:500px;height:500px;background:radial-gradient(circle,#06b6d4,#3b82f6);top:200px;right:-150px;animation-delay:-3s}
+.blob-3{width:400px;height:400px;background:radial-gradient(circle,#f59e0b,#ef4444);bottom:100px;left:30%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(99,102,241,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.06) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+
+/* NAV */
+.lp-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px);background:rgba(15,23,42,.75);border-bottom:1px solid rgba(255,255,255,.06)}
+.lp-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.lp-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.lp-logo-text{font-size:20px;font-weight:800;background:linear-gradient(to right,#a5b4fc,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lp-nav-links{display:flex;gap:6px;align-items:center}
+.lp-nav-link{padding:6px 14px;font-size:13px;font-weight:500;color:#94a3b8;border-radius:8px;cursor:pointer;background:transparent;border:none;transition:all .2s}
+.lp-nav-link:hover{color:#fff;background:rgba(255,255,255,.06)}
+.lp-nav-link.active-link{color:#a5b4fc}
+.lp-nav-actions{display:flex;gap:10px}
+.btn-nav-outline{padding:7px 20px;border-radius:8px;border:1px solid rgba(165,180,252,.4);color:#a5b4fc;font-size:13px;font-weight:600;background:transparent;transition:all .2s}
+.btn-nav-outline:hover{background:rgba(99,102,241,.2);border-color:#6366f1}
+.btn-nav-fill{padding:7px 20px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-size:13px;font-weight:600;transition:all .2s;box-shadow:0 0 20px rgba(99,102,241,.3)}
+.btn-nav-fill:hover{transform:translateY(-1px);box-shadow:0 4px 24px rgba(99,102,241,.5)}
+
+/* HERO */
+.hero{position:relative;z-index:10;padding:9rem 1.5rem 5rem;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:20px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.4);font-size:12px;font-weight:600;color:#a5b4fc;margin-bottom:2rem;letter-spacing:.05em}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#6366f1;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-1px}
+.hero h1 .line-plain{display:block;color:#f1f5f9}
+.hero h1 .line-grad{display:block;background:linear-gradient(to right,#6366f1,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.05rem;color:#94a3b8;max-width:560px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:4rem}
+.hero-cta-primary{padding:13px 32px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-size:15px;font-weight:700;box-shadow:0 4px 24px rgba(99,102,241,.4);transition:all .2s}
+.hero-cta-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(99,102,241,.5)}
+.hero-cta-secondary{padding:13px 32px;border-radius:12px;background:rgba(255,255,255,.06);color:#f1f5f9;font-size:15px;font-weight:700;border:1px solid rgba(255,255,255,.15);transition:all .2s}
+.hero-cta-secondary:hover{background:rgba(255,255,255,.1)}
+.stats-bar{display:flex;gap:3rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:10;padding-bottom:5rem}
+.stat-item{text-align:center}
+.stat-item .num{font-size:2rem;font-weight:900;background:linear-gradient(to right,#a5b4fc,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-item .lbl{font-size:12px;color:#64748b;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+
+/* ── ROLE CARDS (I'm a Student / Instructor / Admin) ── */
+.role-section{position:relative;z-index:10;padding:0 2rem 5rem}
+.role-cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;max-width:880px;margin:0 auto}
+.login-card{flex:1;min-width:220px;max-width:260px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem 1.5rem;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;text-align:center}
+.login-card::before{content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity .3s}
+.login-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2)}
+.login-card:hover::before{opacity:1}
+.lc-student::before{background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(139,92,246,.1))}
+.lc-instructor::before{background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1))}
+.lc-admin::before{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(239,68,68,.1))}
+.lc-student:hover{border-color:rgba(99,102,241,.5);box-shadow:0 20px 60px rgba(99,102,241,.2)}
+.lc-instructor:hover{border-color:rgba(16,185,129,.5);box-shadow:0 20px 60px rgba(16,185,129,.2)}
+.lc-admin:hover{border-color:rgba(245,158,11,.5);box-shadow:0 20px 60px rgba(245,158,11,.2)}
+.lc-icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 1.2rem;position:relative;z-index:1}
+.lc-icon-student{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.lc-icon-instructor{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.lc-icon-admin{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.lc-title{font-size:18px;font-weight:700;margin-bottom:6px;position:relative;z-index:1}
+.lc-desc{font-size:12px;color:#94a3b8;line-height:1.6;position:relative;z-index:1;margin-bottom:1.5rem}
+.lc-btn{display:inline-block;padding:9px 24px;border-radius:10px;font-size:13px;font-weight:700;transition:all .2s;position:relative;z-index:1;width:100%}
+.lc-btn-student{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 15px rgba(99,102,241,.3)}
+.lc-btn-instructor{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;box-shadow:0 4px 15px rgba(16,185,129,.3)}
+.lc-btn-admin{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;box-shadow:0 4px 15px rgba(245,158,11,.3)}
+.lc-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+/* ── PUBLIC COURSES SECTION ── */
+.pub-courses-section{background:#0f172a; color:#f1f5f9;padding:5rem 2rem;position:relative;z-index:10}
+.pub-courses-inner{max-width:1100px;margin:0 auto}
+.pub-section-tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6366f1;margin-bottom:10px}
+.pub-section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#f1f5f9;margin-bottom:6px}
+.pub-section-sub{font-size:14px;color:#94a3b8;margin-bottom:2rem}
+.pub-search-row{display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.pub-search-input{flex:1;max-width:320px;padding:10px 16px;border:1px solid rgba(255,255,255,0.1);border-radius:10px;font-size:14px;color:#f1f5f9;background:rgba(255,255,255,0.06);box-shadow:0 1px 3px rgba(0,0,0,.05);transition:border-color .2s}
+.pub-search-input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.pub-search-input::placeholder{color:#64748b;}
+.pub-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.pub-pill{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#94a3b8;transition:all .15s}
+.pub-pill:hover{box-shadow:0 10px 40px rgba(99,102,241,0.3);border-color:#6366f1;color:#6366f1; transform:translateY(-6px);}
+.pub-pill.active{background:#6366f1;color:#fff;border-color:#6366f1}
+.pub-courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px}
+.pub-course-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);backdrop-filter: blur(10px);border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;flex-direction:column;transition:all .2s}
+.pub-course-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.1);transform:translateY(-4px)}
+.pcc-banner{height:8px}
+.pcc-body{padding:1.1rem;flex:1}
+.pcc-footer{padding:10px 1.1rem 1.1rem;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcc-title{font-size:15px;font-weight:700;color:#f1f5f9;margin-bottom:4px}
+.pcc-instructor{font-size:12px;color:#64748b;margin-bottom:6px}
+.pcc-desc{font-size:13px;color:#94a3b8;line-height:1.55}
+.pcc-cat{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;background:#ede9fe;color:#5b21b6;margin-bottom:8px}
+.btn-preview{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;background:#f1f5f9;color:#374151;border:1px solid #e2e8f0;transition:all .15s}
+.btn-preview:hover{background:#e2e8f0}
+.btn-enroll-pub{padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;box-shadow:0 2px 8px rgba(99,102,241,.25);transition:all .15s}
+.btn-enroll-pub:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.pub-load-more{text-align:center;margin-top:2rem}
+.btn-load-more{padding:11px 32px;border-radius:10px;font-size:14px;font-weight:600;background:transparent;color:#6366f1;border:2px solid #6366f1;transition:all .2s}
+.btn-load-more:hover{background:#6366f1;color:#fff}
+
+/* ── FEATURES SECTION ── */
+.features{position:relative;z-index:10;padding:5rem 2rem;background:#0f172a;border-top:1px solid rgba(255,255,255,.05)}
+.features-inner{max-width:1000px;margin:0 auto}
+.section-tag-dark{text-align:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6366f1;margin-bottom:12px}
+.section-title-dark{text-align:center;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:3rem;color:#f1f5f9}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.feat-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.5rem;transition:all .3s}
+.feat-card:hover{background:rgba(255,255,255,.06);transform:translateY(-4px)}
+.feat-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1rem}
+.feat-title{font-size:15px;font-weight:700;margin-bottom:6px;color:#f1f5f9}
+.feat-desc{font-size:13px;color:#64748b;line-height:1.6}
+
+/* FOOTER */
+.lp-footer{position:relative;z-index:10;text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.05);color:#475569;font-size:13px;background:#0f172a}
+
+/* ─── LOGIN REQUIRED NUDGE (inline on card) ─────────── */
+.login-nudge-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.login-nudge-box{background:#fff;border-radius:20px;padding:2rem;max-width:400px;width:100%;text-align:center;animation:modalIn .25s ease;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.login-nudge-icon{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 1.2rem}
+.login-nudge-title{font-size:20px;font-weight:800;color:#1e293b;margin-bottom:8px}
+.login-nudge-sub{font-size:14px;color:#64748b;line-height:1.7;margin-bottom:1.5rem}
+.nudge-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.nudge-btn-primary{padding:10px 28px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all .2s}
+.nudge-btn-primary:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.nudge-btn-secondary{padding:10px 24px;border-radius:10px;background:#f1f5f9;color:#64748b;font-size:14px;font-weight:600;border:1px solid #e2e8f0;cursor:pointer;transition:all .15s}
+.nudge-btn-secondary:hover{background:#e2e8f0}
+
+/* ═══════════════════════════════════════
+   AUTH MODAL
+═══════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-box{background:#1e293b;border:1px solid rgba(255,255,255,.1);border-radius:20px;width:100%;max-width:420px;overflow:hidden;animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.modal-header{padding:1.5rem 1.5rem 0;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:18px;font-weight:800;color:#f1f5f9}
+.modal-close{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:16px;color:#94a3b8;cursor:pointer;transition:background .15s;border:none}
+.modal-close:hover{background:rgba(255,255,255,.12)}
+.modal-tabs{display:flex;padding:1rem 1.5rem 0;gap:6px}
+.modal-tab{flex:1;padding:8px;text-align:center;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;background:transparent;color:#64748b;border:1px solid transparent;transition:all .2s}
+.modal-tab.active{background:rgba(99,102,241,.15);color:#a5b4fc;border-color:rgba(99,102,241,.3)}
+.modal-body{padding:1.25rem 1.5rem 1.5rem}
+.mform-group{margin-bottom:14px}
+.mform-label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.mform-input{width:100%;padding:10px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f1f5f9;font-size:14px;transition:all .2s}
+.mform-input:focus{border-color:rgba(99,102,241,.6);background:rgba(99,102,241,.08);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.mform-input::placeholder{color:#475569}
+.mform-select{width:100%;padding:10px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f1f5f9;font-size:14px;appearance:none}
+.mform-select option{background:#1e293b;color:#f1f5f9}
+.modal-err{color:#f87171;font-size:12px;margin-bottom:10px;padding:8px 12px;background:rgba(239,68,68,.1);border-radius:8px;border:1px solid rgba(239,68,68,.2);display:none}
+.modal-err.show{display:block}
+.btn-modal-submit{width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:700;color:#fff;border:none;cursor:pointer;transition:all .2s;margin-top:4px}
+.btn-modal-student{background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 4px 15px rgba(99,102,241,.3)}
+.btn-modal-instructor{background:linear-gradient(135deg,#10b981,#06b6d4);box-shadow:0 4px 15px rgba(16,185,129,.3)}
+.btn-modal-admin{background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 4px 15px rgba(245,158,11,.3)}
+.btn-modal-submit:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.modal-divider{text-align:center;font-size:12px;color:#475569;margin:12px 0;position:relative}
+.modal-divider::before,.modal-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:rgba(255,255,255,.08)}
+.modal-divider::before{left:0}.modal-divider::after{right:0}
+.quick-demo{display:none;flex-wrap:wrap;gap:6px;justify-content:center}
+.quick-btn{padding:5px 12px;border-radius:7px;font-size:11px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#94a3b8;cursor:pointer;transition:all .15s}
+.quick-btn:hover{background:rgba(255,255,255,.1);color:#f1f5f9}
+
+/* ═══════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════ */
+#app-shell{min-height:100vh;display:flex;flex-direction:column;background:#f8fafc}
+.app-topbar{height:60px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.app-logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#1e293b}
+.app-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.app-topbar-right{display:flex;align-items:center;gap:12px}
+.app-user-info{display:flex;align-items:center;gap:8px}
+.app-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff}
+.av-student{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.av-instructor{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.av-admin{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.app-user-name{font-size:13px;font-weight:600;color:#1e293b}
+.app-user-role{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em}
+.role-badge-student{background:#ede9fe;color:#6d28d9}
+.role-badge-instructor{background:#d1fae5;color:#065f46}
+.role-badge-admin{background:#fef3c7;color:#92400e}
+.btn-signout{padding:6px 14px;font-size:12px;font-weight:600;border-radius:8px;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0;cursor:pointer;transition:all .15s}
+.btn-signout:hover{background:#e2e8f0}
+.app-layout{display:flex;flex:1}
+.app-sidebar{width:230px;flex-shrink:0;background:#fff;border-right:1px solid #e2e8f0;padding:1rem 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.nav-section-label{padding:12px 1.25rem 5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#94a3b8}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 1.25rem;cursor:pointer;font-size:13px;font-weight:500;color:#64748b;border-left:3px solid transparent;transition:all .15s;user-select:none}
+.nav-item:hover{background:#f8fafc;color:#1e293b}
+.nav-item.active{background:#eef2ff;color:#6366f1;border-left-color:#6366f1;font-weight:600}
+.nav-icon{font-size:17px;width:22px;text-align:center}
+.app-content{flex:1;padding:1.5rem;min-width:0}
+
+/* PAGE COMPONENTS */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:1.5rem}
+.page-title{font-size:20px;font-weight:800;color:#1e293b}
+.page-sub{font-size:13px;color:#64748b;margin-top:3px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:1.5rem}
+.stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem;display:flex;align-items:center;gap:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.stat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.si-purple{background:#ede9fe}.si-green{background:#d1fae5}.si-blue{background:#dbeafe}
+.si-amber{background:#fef3c7}.si-red{background:#fee2e2}.si-cyan{background:#cffafe}
+.stat-num{font-size:24px;font-weight:800;color:#1e293b}
+.stat-lbl{font-size:11px;color:#94a3b8;font-weight:500}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04);transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.card-title{font-size:15px;font-weight:700;color:#1e293b;margin-bottom:4px}
+.card-meta{font-size:12px;color:#94a3b8}
+.card-desc{font-size:13px;color:#64748b;line-height:1.6;margin:8px 0}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;margin-top:10px;border-top:1px solid #f1f5f9}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:7px}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 2px 8px rgba(99,102,241,.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.btn-success:hover{transform:translateY(-1px)}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.btn-danger:hover{transform:translateY(-1px)}
+.btn-outline{background:#fff;border-color:#e2e8f0;color:#64748b}
+.btn-outline:hover{background:#f8fafc;border-color:#cbd5e1}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.badge-approved{background:#d1fae5;color:#065f46}
+.badge-pending{background:#fef3c7;color:#92400e}
+.badge-rejected{background:#fee2e2;color:#991b1b}
+.cat-badge{background:#ede9fe;color:#5b21b6;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.course-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04);display:flex;flex-direction:column;transition:all .2s}
+.course-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.1);transform:translateY(-3px)}
+.cc-banner{height:8px}.cc-body{padding:1rem;flex:1}
+.cc-footer{padding:10px 1rem 1rem;display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #f1f5f9}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:600;color:#64748b;margin-bottom:5px}
+.form-input{width:100%;padding:9px 13px;border:1px solid #e2e8f0;border-radius:9px;font-size:14px;color:#1e293b;background:#fff;transition:all .2s}
+.form-input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.form-input::placeholder{color:#cbd5e1}
+.form-select{width:100%;padding:9px 13px;border:1px solid #e2e8f0;border-radius:9px;font-size:14px;color:#1e293b;background:#fff}
+.form-select:focus{border-color:#6366f1}
+.form-textarea{width:100%;padding:9px 13px;border:1px solid #e2e8f0;border-radius:9px;font-size:14px;color:#1e293b;background:#fff;resize:vertical;min-height:90px}
+.form-textarea:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.form-err{color:#ef4444;font-size:12px;margin-top:8px;padding:8px 12px;background:#fef2f2;border-radius:8px;border:1px solid #fecaca}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th{padding:11px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#94a3b8;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+td{padding:12px 14px;border-bottom:1px solid #f1f5f9;color:#374151;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafafa}
+.content-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;background:#fff;transition:all .15s}
+.content-item:hover{background:#f8fafc;border-color:#c7d2fe}
+.ci-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.ci-video{background:#ede9fe}.ci-doc{background:#d1fae5}
+.ci-info{flex:1}
+.ci-title{font-size:13px;font-weight:600;color:#1e293b}
+.ci-type{font-size:11px;color:#94a3b8;margin-top:2px}
+.panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;margin-top:12px}
+.panel-title{font-size:13px;font-weight:700;color:#374151;margin-bottom:10px}
+.empty{text-align:center;padding:3rem 1rem}
+.empty-icon{font-size:42px;margin-bottom:12px}
+.empty-title{font-size:15px;font-weight:700;color:#374151;margin-bottom:6px}
+.empty-sub{font-size:13px;color:#94a3b8}
+.search-row{display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap}
+.search-row .form-input{max-width:300px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.pill{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #e2e8f0;background:#fff;color:#64748b;transition:all .15s}
+.pill:hover{border-color:#6366f1;color:#6366f1}
+.pill.active{background:#6366f1;color:#fff;border-color:#6366f1}
+.warn-banner{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;font-size:12px;color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-heading{font-size:14px;font-weight:700;color:#374151;margin:1.25rem 0 10px;display:flex;align-items:center;gap:8px}
+.section-heading::after{content:'';flex:1;height:1px;background:#e2e8f0}
+.detail-hero{background:linear-gradient(135deg,#1e293b,#0f172a);border-radius:16px;padding:2rem;color:#fff;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.detail-hero::before{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(99,102,241,.15)}
+.detail-hero::after{content:'';position:absolute;left:40%;bottom:-40px;width:160px;height:160px;border-radius:50%;background:rgba(139,92,246,.1)}
+.detail-hero h2{font-size:22px;font-weight:800;margin:10px 0 8px;position:relative;z-index:1}
+.detail-meta-row{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;opacity:.8;position:relative;z-index:1}
+.detail-meta-row span{display:flex;align-items:center;gap:5px}
+#toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{padding:12px 18px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.15);animation:toastIn .2s ease;max-width:340px;pointer-events:auto;border-left:4px solid}
+.toast-success{background:#fff;border-color:#10b981;color:#065f46}
+.toast-error{background:#fff;border-color:#ef4444;color:#991b1b}
+.toast-info{background:#fff;border-color:#6366f1;color:#3730a3}
+@keyframes toastIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-bg"></div>
+
+  <!-- Fixed Navbar -->
+  <nav class="lp-nav">
+    <div class="lp-logo" onclick="scrollToTop()">
+      <div class="lp-logo-icon">L</div>
+      <span class="lp-logo-text">LearnFlow</span>
+    </div>
+    <div class="lp-nav-links">
+      <button class="lp-nav-link" onclick="scrollToCourses()">Browse Courses</button>
+      <button class="lp-nav-link" onclick="scrollToFeatures()">Features</button>
+    </div>
+    <div class="lp-nav-actions">
+      <button class="btn-nav-outline" onclick="openModal('student')">Sign In</button>
+      <button class="btn-nav-fill" onclick="openModal('student','register')">Get Started Free</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="section-top">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Now live — Start learning today</div>
+    <h1>
+      <span class="line-plain">Unlock Your</span>
+      <span class="line-grad">Full Potential</span>
+      <span class="line-plain">Through Learning</span>
+    </h1>
+    <p class="hero-sub">Browse hundreds of expert-led courses for free. Sign up to enroll and start learning at your own pace.</p>
+    <div class="hero-cta">
+      <button class="hero-cta-primary" onclick="scrollToCourses()">Browse Courses ↓</button>
+      <button class="hero-cta-secondary" onclick="openModal('student','register')">Join for Free →</button>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item"><div class="num">500+</div><div class="lbl">Courses</div></div>
+      <div class="stat-item"><div class="num">12K+</div><div class="lbl">Students</div></div>
+      <div class="stat-item"><div class="num">200+</div><div class="lbl">Instructors</div></div>
+      <div class="stat-item"><div class="num">95%</div><div class="lbl">Satisfaction</div></div>
+    </div>
+  </section>
+
+  <!-- Role Cards -->
+  <div class="role-section">
+    <div class="role-cards">
+      <div class="login-card lc-student" onclick="openModal('student')">
+        <div class="lc-icon lc-icon-student">🎓</div>
+        <div class="lc-title">I'm a Student</div>
+        <div class="lc-desc">Browse courses freely, enroll for free, and access world-class content at your own pace.</div>
+        <div class="lc-btn lc-btn-student">Start Learning →</div>
+      </div>
+      <div class="login-card lc-instructor" onclick="openModal('instructor')">
+        <div class="lc-icon lc-icon-instructor">👨‍🏫</div>
+        <div class="lc-title">I'm an Instructor</div>
+        <div class="lc-desc">Create and publish courses, share your expertise with thousands of eager learners worldwide.</div>
+        <div class="lc-btn lc-btn-instructor">Start Teaching →</div>
+      </div>
+      <div class="login-card lc-admin" onclick="openModal('admin')">
+        <div class="lc-icon lc-icon-admin">⚙️</div>
+        <div class="lc-title">I'm an Admin</div>
+        <div class="lc-desc">Manage the platform, review courses, oversee users, and ensure a great experience for all.</div>
+        <div class="lc-btn lc-btn-admin">Access Dashboard →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PUBLIC COURSES SECTION (light bg, outside dark section) ══════════ -->
+<div class="pub-courses-section" id="section-courses">
+  <div class="pub-courses-inner">
+    <div class="pub-section-tag">Explore Our Catalog</div>
+    <div class="pub-section-title">Browse All Courses</div>
+    <div class="pub-section-sub">No account needed to browse — sign up only when you're ready to enroll.</div>
+    <div class="pub-search-row">
+      <input class="pub-search-input" id="pub-search" placeholder="Search by title or description…" oninput="debPubSearch()"/>
+    </div>
+    <div class="pub-pills" id="pub-pills"><span style="font-size:13px;color:#94a3b8">Loading categories…</span></div>
+    <div id="pub-courses-grid">
+      <div style="text-align:center;padding:3rem;color:#94a3b8">Loading courses…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FEATURES (back to dark) ══════════ -->
+<div id="section-features" style="background:#0f172a">
+  <section class="features">
+    <div class="features-inner">
+      <div class="section-tag-dark">Why LearnFlow?</div>
+      <div class="section-title-dark">Everything you need to learn &amp; teach</div>
+      <div class="features-grid">
+        <div class="feat-card"><div class="feat-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">🚀</div><div class="feat-title">Learn at Your Pace</div><div class="feat-desc">Access course content anytime, anywhere. Videos and documents available 24/7 after enrollment.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)">🛡️</div><div class="feat-title">Quality Assured</div><div class="feat-desc">Every course is reviewed and approved by admins before going live. Only quality content passes.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">📊</div><div class="feat-title">Track Progress</div><div class="feat-desc">Instructors see enrollment data in real-time. Students manage all their courses in one place.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">🎯</div><div class="feat-title">Rich Content</div><div class="feat-desc">Support for video lessons and document resources. Add as many materials as your course needs.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">🤝</div><div class="feat-title">Role-Based Access</div><div class="feat-desc">Students, instructors, and admins each get a tailored experience designed for their needs.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:linear-gradient(135deg,#cffafe,#a5f3fc)">⚡</div><div class="feat-title">Instant Enrollment</div><div class="feat-desc">One click to enroll. Immediate access to all content once you're in. No waiting, no hassle.</div></div>
+      </div>
+    </div>
+  </section>
+  <footer class="lp-footer">© 2025 LearnFlow · Built with Spring Boot &amp; Vanilla JS · <span style="color:#6366f1">Made with ❤️</span></footer>
+</div>
+
+<!-- ══════════ LOGIN REQUIRED NUDGE ══════════ -->
+<div id="login-nudge" class="login-nudge-overlay hidden">
+  <div class="login-nudge-box">
+    <div class="login-nudge-icon">🔒</div>
+    <div class="login-nudge-title">Login Required to Enroll</div>
+    <div class="login-nudge-sub">You're just one step away! Create a free account or sign in to enroll in this course and access all its content.</div>
+    <div class="nudge-btns">
+      <button class="nudge-btn-primary" onclick="closeNudge();openModal('student','register')">Create Free Account</button>
+      <button class="nudge-btn-secondary" onclick="closeNudge();openModal('student')">Sign In</button>
+    </div>
+    <div style="margin-top:12px"><button onclick="closeNudge()" style="background:none;border:none;font-size:12px;color:#94a3b8;cursor:pointer">Maybe later</button></div>
+  </div>
+</div>
+
+<!-- ══════════ AUTH MODAL ══════════ -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModalIfBg(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Sign in</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" onclick="switchModalTab('login')">Sign In</button>
+      <button class="modal-tab" id="tab-register" onclick="switchModalTab('register')">Register</button>
+    </div>
+    <div class="modal-body">
+      <div id="modal-login-form">
+        <div class="mform-group"><label class="mform-label">Email Address</label><input class="mform-input" id="m-email" type="email" placeholder="you@example.com"/></div>
+        <div class="mform-group"><label class="mform-label">Password</label><input class="mform-input" id="m-pw" type="password" placeholder="Your password" onkeydown="if(event.key==='Enter')doModalLogin()"/></div>
+        <div class="modal-err" id="login-err"></div>
+        <button class="btn-modal-submit btn-modal-student" id="btn-modal-login" onclick="doModalLogin()">Sign In</button>
+        <div class="modal-divider"></div>
+        <div class="quick-demo" id="quick-demo-btns"></div>
+      </div>
+      <div id="modal-register-form" class="hidden">
+        <div class="mform-group"><label class="mform-label">Full Name</label><input class="mform-input" id="r-name" type="text" placeholder="John Doe"/></div>
+        <div class="mform-group"><label class="mform-label">Email Address</label><input class="mform-input" id="r-email" type="email" placeholder="you@example.com"/></div>
+        <div class="mform-group"><label class="mform-label">Password</label><input class="mform-input" id="r-pw" type="password" placeholder="Choose a password"/></div>
+        <div class="mform-group" id="r-role-group"><label class="mform-label">Register as</label>
+          <select class="mform-select" id="r-role"><option value="STUDENT">Student</option><option value="INSTRUCTOR">Instructor</option></select>
+        </div>
+        <div class="modal-err" id="reg-err"></div>
+        <button class="btn-modal-submit btn-modal-student" id="btn-modal-reg" onclick="doModalRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ APP SHELL ══════════ -->
+<div id="app-shell" class="hidden">
+  <header class="app-topbar">
+    <div class="app-logo"><div class="app-logo-icon">L</div>LearnFlow</div>
+    <div class="app-topbar-right">
+      <div class="app-user-info">
+        <div class="app-avatar" id="top-avatar"></div>
+        <div><div class="app-user-name" id="top-name"></div><span class="app-user-role" id="top-role-badge"></span></div>
+      </div>
+      <button class="btn-signout" onclick="signOut()">Sign Out</button>
+    </div>
+  </header>
+  <div class="app-layout">
+    <nav class="app-sidebar" id="sidebar"></nav>
+    <main class="app-content" id="main-content"></main>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+/* ─── STATE ─────────────────────────────────── */
+let CU = null;
+let modalRole = 'student';
+let activeNav = '';
+let browseFilter = 'All';
+let pubFilter = 'All';
+let detailId = null;
+let pendingEnrollCourseId = null; // course to enroll after login
+
+/* ─── SCROLL HELPERS ────────────────────────── */
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function scrollToCourses(){ document.getElementById('section-courses').scrollIntoView({behavior:'smooth'}); }
+function scrollToFeatures(){ document.getElementById('section-features').scrollIntoView({behavior:'smooth'}); }
+
+/* ─── API ───────────────────────────────────── */
+async function api(method, path, body) {
+  const opts = { method, headers: {'Content-Type':'application/json'} };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+/* ─── TOAST ─────────────────────────────────── */
+function toast(msg, type='success') {
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.textContent = msg;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(()=>el.remove(), 3500);
+}
+
+/* ─── UTILS ─────────────────────────────────── */
+function bannerColor(id) {
+  const g=['linear-gradient(90deg,#6366f1,#8b5cf6)','linear-gradient(90deg,#10b981,#06b6d4)','linear-gradient(90deg,#f59e0b,#ef4444)','linear-gradient(90deg,#3b82f6,#6366f1)','linear-gradient(90deg,#ec4899,#f43f5e)','linear-gradient(90deg,#14b8a6,#22c55e)'];
+  return g[(id||0)%g.length];
+}
+function initials(name){ return (name||'??').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
+function setContent(html){ document.getElementById('main-content').innerHTML=html; }
+
+/* ══════════════════════════════════════════════
+   PUBLIC COURSE BROWSING (no login needed)
+══════════════════════════════════════════════ */
+let pubSearchTimer;
+function debPubSearch(){ clearTimeout(pubSearchTimer); pubSearchTimer=setTimeout(loadPublicCourses,280); }
+
+async function initPublicCourses() {
+  try {
+    const cats = await api('GET','/api/courses/categories');
+    const allCats = ['All',...cats];
+    document.getElementById('pub-pills').innerHTML = allCats.map(cat=>
+      `<span class="pub-pill${cat===pubFilter?' active':''}" onclick="setPubFilter('${cat}')">${cat}</span>`
+    ).join('');
+  } catch(_) {
+    document.getElementById('pub-pills').innerHTML = '<span class="pub-pill active">All</span>';
+  }
+  loadPublicCourses();
+}
+
+function setPubFilter(f) {
+  pubFilter = f;
+  document.querySelectorAll('.pub-pill').forEach(p=>p.classList.toggle('active',p.textContent===f));
+  loadPublicCourses();
+}
+
+async function loadPublicCourses() {
+  const q = document.getElementById('pub-search')?.value.trim()||'';
+  const params = new URLSearchParams();
+  if (q) params.set('search',q);
+  if (pubFilter!=='All') params.set('category',pubFilter);
+  const grid = document.getElementById('pub-courses-grid');
+  if (!grid) return;
+  try {
+    const courses = await api('GET','/api/courses/approved?'+params);
+    if (!courses.length) {
+      grid.innerHTML=`<div style="text-align:center;padding:3rem;color:#94a3b8"><div style="font-size:36px;margin-bottom:10px">🔍</div><div style="font-weight:600;color:#374151">No courses found</div><div style="font-size:13px;margin-top:4px">Try a different search or category</div></div>`;
+      return;
+    }
+    grid.innerHTML=`<div class="pub-courses-grid">${courses.map(c=>pubCourseCardHTML(c)).join('')}</div>`;
+  } catch(e) {
+    grid.innerHTML=`<div style="text-align:center;padding:2rem;color:#ef4444">${e.message}</div>`;
+  }
+}
+
+function pubCourseCardHTML(c) {
+  return `<div class="pub-course-card">
+    <div class="pcc-banner" style="background:${bannerColor(c.id)}"></div>
+    <div class="pcc-body">
+      <div class="pcc-cat">${c.category||'General'}</div>
+      <div class="pcc-title">${c.title}</div>
+      <div class="pcc-instructor">by ${c.instructorName} · ${c.duration||'Self-paced'}</div>
+      <div class="pcc-desc">${(c.description||'').slice(0,90)}${(c.description||'').length>90?'…':''}</div>
+    </div>
+    <div class="pcc-footer">
+      <span style="font-size:11px;color:#94a3b8">👥 ${c.enrollmentCount} enrolled</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn-preview" onclick="openPublicDetail(${c.id})">Preview</button>
+        <button class="btn-enroll-pub" onclick="publicEnrollClick(${c.id})">Enroll Free</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* Called when anonymous user clicks Enroll */
+function publicEnrollClick(courseId) {
+  if (CU) {
+    // logged in — just enroll
+    enrollPublicCourse(courseId);
+  } else {
+    // not logged in — show nudge, remember intent
+    pendingEnrollCourseId = courseId;
+    document.getElementById('login-nudge').classList.remove('hidden');
+  }
+}
+
+async function enrollPublicCourse(courseId) {
+  try {
+    await api('POST',`/api/enrollments/${courseId}?userId=${CU.id}`);
+    toast('Enrolled successfully! 🎉');
+    loadPublicCourses();
+  } catch(e) { toast(e.message,'error'); }
+}
+
+function closeNudge() {
+  document.getElementById('login-nudge').classList.add('hidden');
+}
+
+/* Public course detail modal (preview without login) */
+async function openPublicDetail(id) {
+  // Temporarily show a detail inside the public section
+  const grid = document.getElementById('pub-courses-grid');
+  grid.innerHTML='<div style="text-align:center;padding:2rem;color:#94a3b8">Loading…</div>';
+  try {
+    const c = await api('GET',`/api/courses/${id}`);
+    grid.innerHTML=`
+      <button class="btn-outline btn-sm" style="margin-bottom:1rem" onclick="loadPublicCourses()">← Back to courses</button>
+      <div class="pub-course-card" style="max-width:700px;border-radius:16px;overflow:visible">
+        <div style="background:${bannerColor(c.id)};height:10px;border-radius:16px 16px 0 0"></div>
+        <div style="padding:1.5rem">
+          <span class="pcc-cat">${c.category||'General'}</span>
+          <div style="font-size:22px;font-weight:800;color:#1e293b;margin:10px 0 6px">${c.title}</div>
+          <div style="font-size:13px;color:#94a3b8;margin-bottom:12px">by ${c.instructorName} · ${c.duration||'Self-paced'} · 👥 ${c.enrollmentCount} students enrolled</div>
+          <p style="font-size:14px;color:#475569;line-height:1.8;margin-bottom:1.5rem">${c.description||''}</p>
+          <div style="font-size:14px;font-weight:700;color:#374151;margin-bottom:10px">📂 Course Contents (${(c.contents||[]).length} resources)</div>
+          ${(c.contents||[]).length?
+            (c.contents||[]).map(ct=>`
+              <div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;background:#f8fafc">
+                <div class="ci-icon ${ct.type==='VIDEO'?'ci-video':'ci-doc'}">${ct.type==='VIDEO'?'▶':'📄'}</div>
+                <div><div style="font-size:13px;font-weight:600">${ct.title}</div><div style="font-size:11px;color:#94a3b8">${ct.type}</div></div>
+                <div style="margin-left:auto;font-size:12px;color:#94a3b8;font-style:italic">🔒 Enroll to access</div>
+              </div>`).join('')
+            : '<div style="color:#94a3b8;font-size:13px;padding:1rem">No content added yet.</div>'}
+          <div style="margin-top:1.5rem;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-enroll-pub" style="padding:12px 32px;font-size:14px" onclick="publicEnrollClick(${c.id})">Enroll for Free</button>
+            <button onclick="loadPublicCourses()" style="padding:12px 20px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;font-size:14px;font-weight:600;color:#64748b;cursor:pointer">← Back</button>
+          </div>
+        </div>
+      </div>`;
+  } catch(e) { toast(e.message,'error'); loadPublicCourses(); }
+}
+
+/* ══════════════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════════════ */
+const ROLE_META = {
+  student:    { label:'Student',    cls:'btn-modal-student',    demos:[['admin@learnflow.com','admin123'],['sam@learnflow.com','sam123'],['jess@learnflow.com','jess123']] },
+  instructor: { label:'Instructor', cls:'btn-modal-instructor', demos:[['alice@learnflow.com','alice123'],['bob@learnflow.com','bob123']] },
+  admin:      { label:'Admin',      cls:'btn-modal-admin',      demos:[['admin@learnflow.com','admin123']] },
+};
+
+function openModal(role, tab='login') {
+  modalRole = role;
+  const meta = ROLE_META[role];
+  document.getElementById('modal-title').textContent = tab==='login' ? `Sign in as ${meta.label}` : `Register as ${meta.label}`;
+  document.getElementById('btn-modal-login').className = `btn-modal-submit ${meta.cls}`;
+  document.getElementById('btn-modal-reg').className   = `btn-modal-submit ${meta.cls}`;
+  document.getElementById('r-role-group').style.display = role==='admin'?'none':'block';
+  document.getElementById('r-role').value = role==='instructor'?'INSTRUCTOR':'STUDENT';
+  document.getElementById('quick-demo-btns').innerHTML = meta.demos.map(([e,p])=>
+    `<button class="quick-btn" onclick="quickFill('${e}','${p}')">${e.split('@')[0]}</button>`
+  ).join('');
+  ['login-err','reg-err'].forEach(id=>{ const el=document.getElementById(id); el.classList.remove('show'); el.textContent=''; });
+  document.getElementById('m-email').value='';
+  document.getElementById('m-pw').value='';
+  document.getElementById('modal-overlay').classList.remove('hidden');
+  switchModalTab(tab);
+}
+
+function closeModal(){ document.getElementById('modal-overlay').classList.add('hidden'); }
+function closeModalIfBg(e){ if(e.target.id==='modal-overlay') closeModal(); }
+function quickFill(e,p){ document.getElementById('m-email').value=e; document.getElementById('m-pw').value=p; }
+
+function switchModalTab(tab) {
+  document.getElementById('modal-login-form').classList.toggle('hidden',tab!=='login');
+  document.getElementById('modal-register-form').classList.toggle('hidden',tab!=='register');
+  document.getElementById('tab-login').classList.toggle('active',tab==='login');
+  document.getElementById('tab-register').classList.toggle('active',tab==='register');
+  const meta = ROLE_META[modalRole];
+  document.getElementById('modal-title').textContent = tab==='login'?`Sign in as ${meta.label}`:`Register as ${meta.label}`;
+}
+
+async function doModalLogin() {
+  const email=document.getElementById('m-email').value.trim();
+  const pw=document.getElementById('m-pw').value.trim();
+  const errEl=document.getElementById('login-err');
+  errEl.classList.remove('show');
+  try {
+    const data = await api('POST','/api/auth/login',{email,password:pw});
+    const expectedRole = modalRole.toUpperCase();
+    if (expectedRole==='ADMIN' && data.role!=='ADMIN') { errEl.textContent='This account is not an Admin.'; errEl.classList.add('show'); return; }
+    if (expectedRole==='INSTRUCTOR' && data.role!=='INSTRUCTOR') { errEl.textContent='This account is not an Instructor.'; errEl.classList.add('show'); return; }
+    enterApp(data);
+    // After login, handle pending enroll if any
+    if (pendingEnrollCourseId && data.role==='STUDENT') {
+      const cid = pendingEnrollCourseId;
+      pendingEnrollCourseId = null;
+      setTimeout(()=>enrollPublicCourse(cid), 400);
+    } else {
+      pendingEnrollCourseId = null;
+    }
+  } catch(e) { errEl.textContent=e.message; errEl.classList.add('show'); }
+}
+
+async function doModalRegister() {
+  const name=document.getElementById('r-name').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const pw=document.getElementById('r-pw').value.trim();
+  const role=modalRole==='admin'?'ADMIN':document.getElementById('r-role').value;
+  const errEl=document.getElementById('reg-err');
+  errEl.classList.remove('show');
+  if(!name||!email||!pw){ errEl.textContent='All fields are required'; errEl.classList.add('show'); return; }
+  try {
+    const data = await api('POST','/api/auth/register',{name,email,password:pw,role});
+    enterApp(data);
+    if (pendingEnrollCourseId && data.role==='STUDENT') {
+      const cid = pendingEnrollCourseId;
+      pendingEnrollCourseId = null;
+      setTimeout(()=>enrollPublicCourse(cid), 400);
+    } else { pendingEnrollCourseId = null; }
+  } catch(e) { errEl.textContent=e.message; errEl.classList.add('show'); }
+}
+
+/* ══════════════════════════════════════════════
+   APP ENTRY / EXIT
+══════════════════════════════════════════════ */
+function enterApp(user) {
+  CU = user;
+  closeModal();
+  closeNudge();
+  document.getElementById('landing-page').classList.add('hidden');
+  document.getElementById('pub-courses-section') && document.querySelector('.pub-courses-section').classList.add('hidden');
+  document.getElementById('section-features').classList.add('hidden');
+  document.querySelector('.pub-courses-section').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+  const roleL = CU.role.toLowerCase();
+  document.getElementById('top-name').textContent = CU.name;
+  const av = document.getElementById('top-avatar');
+  av.textContent = initials(CU.name);
+  av.className = `app-avatar av-${roleL}`;
+  const rb = document.getElementById('top-role-badge');
+  rb.textContent = CU.role;
+  rb.className = `app-user-role role-badge-${roleL}`;
+  buildSidebar();
+}
+
+function signOut() {
+  CU=null; activeNav=''; detailId=null;
+  document.getElementById('landing-page').classList.remove('hidden');
+  document.querySelector('.pub-courses-section').classList.remove('hidden');
+  document.getElementById('section-features').classList.remove('hidden');
+  document.getElementById('app-shell').classList.add('hidden');
+  toast('Signed out successfully','info');
+}
+
+/* ══════════════════════════════════════════════
+   SIDEBAR & ROUTER
+══════════════════════════════════════════════ */
+function buildSidebar() {
+  const items = {
+    ADMIN:[{id:'dash',icon:'📊',label:'Dashboard'},{id:'a-courses',icon:'📚',label:'All Courses'},{id:'a-users',icon:'👥',label:'Manage Users'}],
+    INSTRUCTOR:[{id:'i-dash',icon:'📊',label:'Dashboard'},{id:'my-courses',icon:'📚',label:'My Courses'},{id:'add-course',icon:'➕',label:'Create Course'}],
+    STUDENT:[{id:'browse',icon:'🔍',label:'Browse Courses'},{id:'enrolled',icon:'🎓',label:'My Enrollments'}],
+  };
+  const nav=document.getElementById('sidebar');
+  const roleItems=items[CU.role]||items.STUDENT;
+  nav.innerHTML='<div class="nav-section-label">Menu</div>'+
+    roleItems.map(it=>`<div class="nav-item" id="nav-${it.id}" onclick="navigate('${it.id}')"><span class="nav-icon">${it.icon}</span>${it.label}</div>`).join('');
+  navigate(roleItems[0].id);
+}
+
+function navigate(id) {
+  detailId=null; activeNav=id;
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('nav-'+id); if(el) el.classList.add('active');
+  render();
+}
+
+function render() {
+  if(detailId){ renderDetail(detailId); return; }
+  const map={
+    'dash':renderAdminDash,'a-courses':renderAdminCourses,'a-users':renderAdminUsers,
+    'i-dash':renderInstrDash,'my-courses':renderMyCourses,'add-course':renderAddCourse,
+    'browse':renderBrowse,'enrolled':renderEnrolled,
+  };
+  if(map[activeNav]) map[activeNav]();
+}
+
+/* ══════════════════════════════════════════════
+   ADMIN VIEWS
+══════════════════════════════════════════════ */
+async function renderAdminDash() {
+  setContent(`<div class="page-header"><div><div class="page-title">Admin Dashboard</div><div class="page-sub">Platform overview</div></div></div>
+    <div class="stats-grid" id="stats-area"></div><div id="pending-area"></div>`);
+  try {
+    const [stats,courses]=await Promise.all([api('GET','/api/admin/dashboard'),api('GET','/api/admin/courses')]);
+    document.getElementById('stats-area').innerHTML=`
+      <div class="stat-card"><div class="stat-icon si-purple">👥</div><div><div class="stat-num">${stats.totalUsers}</div><div class="stat-lbl">Total Users</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-blue">📚</div><div><div class="stat-num">${stats.totalCourses}</div><div class="stat-lbl">Courses</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-green">✅</div><div><div class="stat-num">${stats.approvedCourses}</div><div class="stat-lbl">Approved</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-amber">⏳</div><div><div class="stat-num">${stats.pendingCourses}</div><div class="stat-lbl">Pending</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-cyan">🎓</div><div><div class="stat-num">${stats.totalEnrollments}</div><div class="stat-lbl">Enrollments</div></div></div>`;
+    const pending=courses.filter(c=>c.status==='PENDING');
+    document.getElementById('pending-area').innerHTML=`<div class="section-heading">Pending Approvals <span style="background:#fef3c7;color:#92400e;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;margin-left:6px">${pending.length}</span></div>`+
+      (pending.length?pending.map(c=>adminCourseCardHTML(c,true)).join(''):
+      `<div class="empty"><div class="empty-icon">🎉</div><div class="empty-title">All clear!</div><div class="empty-sub">No pending approvals</div></div>`);
+  } catch(e){toast(e.message,'error');}
+}
+
+async function renderAdminCourses() {
+  setContent(`<div class="page-header"><div class="page-title">All Courses</div></div><div id="ac-list"><p style="color:#94a3b8">Loading…</p></div>`);
+  try {
+    const courses=await api('GET','/api/admin/courses');
+    document.getElementById('ac-list').innerHTML=courses.length?courses.map(c=>adminCourseCardHTML(c,false)).join(''):
+      `<div class="empty"><div class="empty-icon">📭</div><div class="empty-title">No courses</div></div>`;
+  } catch(e){toast(e.message,'error');}
+}
+
+function adminCourseCardHTML(c,showApprove) {
+  return `<div class="card">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div style="flex:1"><div class="card-title">${c.title}</div>
+        <div class="card-meta" style="margin-top:4px">${c.instructorName} · ${c.duration||''} · <span class="cat-badge">${c.category||''}</span></div>
+        <div class="card-desc">${(c.description||'').slice(0,100)}${(c.description||'').length>100?'…':''}</div>
+      </div>
+      <span class="badge badge-${c.status.toLowerCase()}">${c.status}</span>
+    </div>
+    <div class="card-footer">
+      <span style="font-size:12px;color:#94a3b8">${c.enrollmentCount} enrolled · ${(c.contents||[]).length} resources</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" onclick="showDetail(${c.id})">View</button>
+        ${c.status==='PENDING'?`<button class="btn btn-success btn-sm" onclick="setStatus(${c.id},'APPROVED')">✓ Approve</button><button class="btn btn-danger btn-sm" onclick="setStatus(${c.id},'REJECTED')">✗ Reject</button>`:''}
+        <button class="btn btn-danger btn-sm" onclick="adminDeleteCourse(${c.id})">Delete</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function setStatus(id,status) {
+  try { await api('PUT',`/api/admin/courses/${id}/status`,{status}); toast(`Course ${status.toLowerCase()}`); render(); }
+  catch(e){toast(e.message,'error');}
+}
+
+async function adminDeleteCourse(id) {
+  if(!confirm('Delete this course permanently?')) return;
+  try { await api('DELETE',`/api/courses/${id}?userId=${CU.id}`); toast('Course deleted'); render(); }
+  catch(e){toast(e.message,'error');}
+}
+
+async function renderAdminUsers() {
+  setContent(`<div class="page-title" style="margin-bottom:1.25rem">Manage Users</div><div id="users-area"><p style="color:#94a3b8">Loading…</p></div>`);
+  try {
+    const users=await api('GET','/api/admin/users');
+    document.getElementById('users-area').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>User</th><th>Role</th><th>Email</th><th>Joined</th><th>Action</th></tr></thead>
+      <tbody>${users.map(u=>`<tr>
+        <td><div style="display:flex;align-items:center;gap:10px">
+          <div class="app-avatar av-${u.role.toLowerCase()}" style="width:34px;height:34px;font-size:12px">${initials(u.name)}</div>
+          <span style="font-weight:600">${u.name}</span></div></td>
+        <td><span class="app-user-role role-badge-${u.role.toLowerCase()}">${u.role}</span></td>
+        <td style="color:#64748b">${u.email}</td>
+        <td style="color:#94a3b8">${u.createdAt?u.createdAt.slice(0,10):'—'}</td>
+        <td>${u.id==CU.id?'<span style="font-size:12px;color:#94a3b8">You</span>':
+          `<button class="btn btn-danger btn-sm" onclick="removeUser(${u.id})">Remove</button>`}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(e){toast(e.message,'error');}
+}
+
+async function removeUser(id) {
+  if(!confirm('Remove this user from the platform?')) return;
+  try { await api('DELETE',`/api/admin/users/${id}?adminId=${CU.id}`); toast('User removed'); renderAdminUsers(); }
+  catch(e){toast(e.message,'error');}
+}
+
+/* ══════════════════════════════════════════════
+   INSTRUCTOR VIEWS
+══════════════════════════════════════════════ */
+async function renderInstrDash() {
+  const first=CU.name.split(' ')[0];
+  setContent(`<div class="page-header"><div><div class="page-title">Welcome, ${first}! 👋</div><div class="page-sub">Your instructor overview</div></div><button class="btn btn-primary" onclick="navigate('add-course')">+ New Course</button></div>
+    <div class="stats-grid" id="i-stats"></div><div id="i-courses"></div>`);
+  try {
+    const courses=await api('GET',`/api/courses/mine?userId=${CU.id}`);
+    const total=courses.length, approved=courses.filter(c=>c.status==='APPROVED').length;
+    const pending=courses.filter(c=>c.status==='PENDING').length;
+    const students=courses.reduce((s,c)=>s+c.enrollmentCount,0);
+    document.getElementById('i-stats').innerHTML=`
+      <div class="stat-card"><div class="stat-icon si-purple">📚</div><div><div class="stat-num">${total}</div><div class="stat-lbl">Your Courses</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-green">✅</div><div><div class="stat-num">${approved}</div><div class="stat-lbl">Approved</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-amber">⏳</div><div><div class="stat-num">${pending}</div><div class="stat-lbl">Pending</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-cyan">👩‍🎓</div><div><div class="stat-num">${students}</div><div class="stat-lbl">Students</div></div></div>`;
+    document.getElementById('i-courses').innerHTML=`<div class="section-heading">Your Courses</div>`+
+      (courses.length?`<div class="courses-grid">${courses.map(c=>instrCourseCard(c)).join('')}</div>`:
+      `<div class="empty"><div class="empty-icon">📚</div><div class="empty-title">No courses yet</div><div style="margin-top:1rem"><button class="btn btn-primary" onclick="navigate('add-course')">Create Course</button></div></div>`);
+  } catch(e){toast(e.message,'error');}
+}
+
+async function renderMyCourses() {
+  setContent(`<div class="page-header"><div class="page-title">My Courses</div><button class="btn btn-primary" onclick="navigate('add-course')">+ New Course</button></div><div id="mc-list"><p style="color:#94a3b8">Loading…</p></div>`);
+  try {
+    const courses=await api('GET',`/api/courses/mine?userId=${CU.id}`);
+    document.getElementById('mc-list').innerHTML=courses.length
+      ?`<div class="courses-grid">${courses.map(c=>instrCourseCard(c)).join('')}</div>`
+      :`<div class="empty"><div class="empty-icon">📚</div><div class="empty-title">No courses yet</div></div>`;
+  } catch(e){toast(e.message,'error');}
+}
+
+function instrCourseCard(c) {
+  return `<div class="course-card">
+    <div class="cc-banner" style="background:${bannerColor(c.id)}"></div>
+    <div class="cc-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <span class="cat-badge">${c.category||'General'}</span>
+        <span class="badge badge-${c.status.toLowerCase()}">${c.status}</span>
+      </div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">${c.title}</div>
+      <div class="card-meta">${c.duration||''} · ${c.enrollmentCount} students · ${(c.contents||[]).length} resources</div>
+      <div class="card-desc">${(c.description||'').slice(0,80)}${(c.description||'').length>80?'…':''}</div>
+    </div>
+    <div class="cc-footer">
+      <button class="btn btn-primary btn-sm" onclick="showDetail(${c.id})">Manage</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm" onclick="showInlineEdit(${c.id})">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="instrDelete(${c.id})">Delete</button>
+      </div>
+    </div>
+    <div id="edit-${c.id}" class="hidden"></div>
+  </div>`;
+}
+
+function showInlineEdit(id) {
+  const el=document.getElementById('edit-'+id);
+  if(!el) return;
+  if(!el.classList.contains('hidden')){ el.classList.add('hidden'); return; }
+  api('GET',`/api/courses/${id}`).then(c=>{
+    el.innerHTML=`<div class="panel" style="border-top:none;border-radius:0 0 14px 14px;margin:0">
+      <div class="panel-title">Edit Course</div>
+      <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="et-${id}" value="${c.title}"/></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="ed-${id}">${c.description||''}</textarea></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Duration</label><input class="form-input" id="edu-${id}" value="${c.duration||''}"/></div>
+        <div class="form-group"><label class="form-label">Category</label><input class="form-input" id="ec-${id}" value="${c.category||''}"/></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary btn-sm" onclick="saveEdit(${id})">Save</button>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('edit-${id}').classList.add('hidden')">Cancel</button>
+      </div></div>`;
+    el.classList.remove('hidden');
+  });
+}
+
+async function saveEdit(id) {
+  const body={title:document.getElementById('et-'+id).value.trim(),description:document.getElementById('ed-'+id).value.trim(),duration:document.getElementById('edu-'+id).value.trim(),category:document.getElementById('ec-'+id).value.trim()};
+  try { await api('PUT',`/api/courses/${id}?userId=${CU.id}`,body); toast('Course updated!'); renderMyCourses(); }
+  catch(e){toast(e.message,'error');}
+}
+
+async function instrDelete(id) {
+  if(!confirm('Delete this course?')) return;
+  try { await api('DELETE',`/api/courses/${id}?userId=${CU.id}`); toast('Course deleted'); renderMyCourses(); }
+  catch(e){toast(e.message,'error');}
+}
+
+function renderAddCourse() {
+  setContent(`<div class="page-header"><div class="page-title">Create New Course</div></div>
+    <div class="card" style="max-width:580px">
+      <div class="form-group"><label class="form-label">Course Title *</label><input class="form-input" id="nc-title" placeholder="e.g. Introduction to Machine Learning"/></div>
+      <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="nc-desc" placeholder="What will students learn?"></textarea></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Duration *</label><input class="form-input" id="nc-dur" placeholder="e.g. 8 weeks"/></div>
+        <div class="form-group"><label class="form-label">Category</label>
+          <select class="form-select" id="nc-cat"><option>Programming</option><option>Web Dev</option><option>Data Science</option><option>Databases</option><option>Design</option><option>Business</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="warn-banner">⚠️ New courses require admin approval before students can enroll.</div>
+      <div id="nc-err"></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-primary" onclick="submitCourse()">Submit for Review</button>
+        <button class="btn btn-outline" onclick="navigate('my-courses')">Cancel</button>
+      </div>
+    </div>`);
+}
+
+async function submitCourse() {
+  const title=document.getElementById('nc-title').value.trim();
+  const desc=document.getElementById('nc-desc').value.trim();
+  const dur=document.getElementById('nc-dur').value.trim();
+  const cat=document.getElementById('nc-cat').value;
+  const errEl=document.getElementById('nc-err');
+  errEl.innerHTML='';
+  if(!title||!desc||!dur){ errEl.innerHTML='<div class="form-err">Title, description and duration are required.</div>'; return; }
+  try { await api('POST',`/api/courses?userId=${CU.id}`,{title,description:desc,duration:dur,category:cat}); toast('Course submitted for review! 🎉'); navigate('my-courses'); }
+  catch(e){ errEl.innerHTML=`<div class="form-err">${e.message}</div>`; }
+}
+
+/* ══════════════════════════════════════════════
+   STUDENT VIEWS (logged-in)
+══════════════════════════════════════════════ */
+async function renderBrowse() {
+  setContent(`<div class="page-header"><div><div class="page-title">Browse Courses</div><div class="page-sub">Enroll in any course with one click</div></div></div>
+    <div class="search-row"><input class="form-input" id="search-q" placeholder="Search courses…" oninput="debSearch()" style="max-width:320px"/></div>
+    <div class="pills" id="filter-pills"></div>
+    <div id="browse-list"></div>`);
+  let t;
+  window.debSearch=()=>{ clearTimeout(t); t=setTimeout(loadBrowse,280); };
+  try {
+    const cats=await api('GET','/api/courses/categories');
+    document.getElementById('filter-pills').innerHTML=['All',...cats].map(cat=>
+      `<span class="pill${cat===browseFilter?' active':''}" onclick="setBrowseFilter('${cat}')">${cat}</span>`
+    ).join('');
+  } catch(_){}
+  loadBrowse();
+}
+
+function setBrowseFilter(f){ browseFilter=f; document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active',p.textContent===f)); loadBrowse(); }
+
+async function loadBrowse() {
+  const q=document.getElementById('search-q')?.value.trim()||'';
+  const params=new URLSearchParams();
+  if(q) params.set('search',q);
+  if(browseFilter!=='All') params.set('category',browseFilter);
+  const list=document.getElementById('browse-list');
+  if(!list) return;
+  try {
+    const courses=await api('GET','/api/courses/approved?'+params);
+    list.innerHTML=courses.length
+      ?`<div class="courses-grid">${courses.map(c=>loggedInCourseCard(c)).join('')}</div>`
+      :`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">No courses found</div></div>`;
+  } catch(e){toast(e.message,'error');}
+}
+
+function loggedInCourseCard(c) {
+  return `<div class="course-card">
+    <div class="cc-banner" style="background:${bannerColor(c.id)}"></div>
+    <div class="cc-body">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span class="cat-badge">${c.category||'General'}</span>
+        <span style="font-size:11px;color:#94a3b8">${c.duration||''}</span>
+      </div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px;color:#1e293b">${c.title}</div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:8px">by ${c.instructorName}</div>
+      <div class="card-desc">${(c.description||'').slice(0,85)}…</div>
+    </div>
+    <div class="cc-footer">
+      <span style="font-size:11px;color:#94a3b8">👥 ${c.enrollmentCount}</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm" onclick="showDetail(${c.id})">Preview</button>
+        <button class="btn btn-primary btn-sm" id="enr-btn-${c.id}" onclick="enrollCourse(${c.id},this)">Enroll</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function enrollCourse(id, btn) {
+  try {
+    await api('POST',`/api/enrollments/${id}?userId=${CU.id}`);
+    if(btn){ btn.textContent='Enrolled ✓'; btn.disabled=true; btn.style.background='#10b981'; btn.style.borderColor='#10b981'; }
+    toast('Enrolled successfully! 🎉');
+  } catch(e){ toast(e.message,'error'); }
+}
+
+async function renderEnrolled() {
+  setContent(`<div class="page-header"><div><div class="page-title">My Enrollments</div><div class="page-sub">Your active learning courses</div></div></div><div id="enr-list"><p style="color:#94a3b8">Loading…</p></div>`);
+  try {
+    const list=await api('GET',`/api/enrollments/mine?userId=${CU.id}`);
+    document.getElementById('enr-list').innerHTML=list.length
+      ?`<div class="courses-grid">${list.map(e=>`
+          <div class="course-card">
+            <div class="cc-banner" style="background:${bannerColor(e.courseId)}"></div>
+            <div class="cc-body">
+              <span class="cat-badge">${e.category||'General'}</span>
+              <div style="font-size:15px;font-weight:700;margin:8px 0 4px">${e.courseTitle}</div>
+              <div style="font-size:12px;color:#94a3b8">by ${e.instructorName}</div>
+              <div style="font-size:12px;color:#94a3b8;margin-top:4px">📅 Enrolled: ${e.enrollmentDate}</div>
+            </div>
+            <div class="cc-footer">
+              <span class="badge badge-approved">Active</span>
+              <button class="btn btn-primary btn-sm" onclick="showDetail(${e.courseId})">Access Content →</button>
+            </div>
+          </div>`).join('')}</div>`
+      :`<div class="empty"><div class="empty-icon">🎓</div><div class="empty-title">No enrollments yet</div><div class="empty-sub">Browse courses and start learning!</div><div style="margin-top:1rem"><button class="btn btn-primary" onclick="navigate('browse')">Browse Courses</button></div></div>`;
+  } catch(e){toast(e.message,'error');}
+}
+
+/* ══════════════════════════════════════════════
+   COURSE DETAIL (logged-in dashboard)
+══════════════════════════════════════════════ */
+function showDetail(id){ detailId=id; renderDetail(id); }
+
+async function renderDetail(id) {
+  setContent(`<button class="btn btn-outline btn-sm" style="margin-bottom:1rem" onclick="backFromDetail()">← Back</button><p style="color:#94a3b8;padding:2rem">Loading course…</p>`);
+  try {
+    const c=await api('GET',`/api/courses/${id}`);
+    let enrolled=false;
+    if(CU.role==='STUDENT'){ try{ const r=await api('GET',`/api/enrollments/check/${id}?userId=${CU.id}`); enrolled=r.enrolled; }catch(_){} }
+    const isOwner=CU.role==='INSTRUCTOR'&&c.instructorId==CU.id;
+    const isAdmin=CU.role==='ADMIN';
+    const canAccess=enrolled||isOwner||isAdmin;
+    setContent(`
+      <button class="btn btn-outline btn-sm" style="margin-bottom:1rem" onclick="backFromDetail()">← Back</button>
+      <div class="detail-hero">
+        <span class="cat-badge" style="background:rgba(255,255,255,.15);color:#fff">${c.category||'Course'}</span>
+        <h2>${c.title}</h2>
+        <div class="detail-meta-row">
+          <span>👨‍🏫 ${c.instructorName}</span><span>⏱ ${c.duration||'Self-paced'}</span>
+          <span>👥 ${c.enrollmentCount} students</span><span>📂 ${(c.contents||[]).length} resources</span>
+          <span><span class="badge badge-${c.status.toLowerCase()}">${c.status}</span></span>
+        </div>
+      </div>
+      ${c.description?`<div class="card"><div class="card-title" style="margin-bottom:8px">About this course</div><p style="font-size:14px;color:#475569;line-height:1.8">${c.description}</p></div>`:''}
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div class="card-title">Course Content</div>
+          ${!canAccess?'<span style="font-size:12px;color:#f59e0b;font-weight:600">🔒 Enroll to unlock</span>':''}
+        </div>
+        ${(c.contents||[]).length===0
+          ?`<div class="empty" style="padding:1.5rem"><div class="empty-icon">📭</div><div class="empty-title">No content yet</div></div>`
+          :(c.contents||[]).map(ct=>`<div class="content-item">
+              <div class="ci-icon ${ct.type==='VIDEO'?'ci-video':'ci-doc'}">${ct.type==='VIDEO'?'▶':'📄'}</div>
+              <div class="ci-info"><div class="ci-title">${ct.title}</div><div class="ci-type">${ct.type}</div></div>
+              ${canAccess?`<a href="${ct.url}" target="_blank" class="btn btn-primary btn-sm" style="flex-shrink:0">Open →</a>`:''}
+              ${isOwner||isAdmin?`<button class="btn btn-danger btn-sm" style="flex-shrink:0;margin-left:6px" onclick="removeContent(${c.id},${ct.id})">Remove</button>`:''}
+            </div>`).join('')}
+        ${isOwner||isAdmin?`<div class="panel" style="margin-top:12px">
+          <div class="panel-title">Add New Content</div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="ct-t" placeholder="Lesson title"/></div>
+            <div class="form-group"><label class="form-label">Type</label><select class="form-select" id="ct-tp"><option value="VIDEO">Video</option><option value="DOCUMENT">Document</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label">URL</label><input class="form-input" id="ct-u" placeholder="https://…"/></div>
+          <button class="btn btn-primary btn-sm" onclick="addContent(${c.id})">+ Add Content</button>
+        </div>`:''}
+      </div>
+      ${CU.role==='STUDENT'&&!enrolled?`<div class="card" style="text-align:center;padding:2rem;background:linear-gradient(135deg,#f8f4ff,#ede9fe);border-color:#c4b5fd">
+        <div style="font-size:18px;font-weight:800;color:#1e293b;margin-bottom:8px">Ready to start learning?</div>
+        <div style="font-size:14px;color:#64748b;margin-bottom:1.5rem">Enroll for free and get instant access to all ${(c.contents||[]).length} resources.</div>
+        <button class="btn btn-primary" style="font-size:15px;padding:12px 32px" onclick="enrollFromDetail(${c.id})">Enroll Now — Free</button>
+      </div>`:''}
+      ${isAdmin&&c.status==='PENDING'?`<div class="card" style="background:#fffbeb;border-color:#fde68a">
+        <div class="card-title" style="margin-bottom:10px">⚠️ Pending Admin Review</div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="btn btn-success" onclick="setStatus(${c.id},'APPROVED');backFromDetail()">✓ Approve</button>
+          <button class="btn btn-danger" onclick="setStatus(${c.id},'REJECTED');backFromDetail()">✗ Reject</button>
+        </div>
+      </div>`:''}
+    `);
+  } catch(e){ toast(e.message,'error'); backFromDetail(); }
+}
+
+async function addContent(courseId) {
+  const title=document.getElementById('ct-t').value.trim();
+  const type=document.getElementById('ct-tp').value;
+  const url=document.getElementById('ct-u').value.trim();
+  if(!title||!url){ toast('Title and URL required','error'); return; }
+  try { await api('POST',`/api/courses/${courseId}/content?userId=${CU.id}`,{title,type,url}); toast('Content added!'); renderDetail(courseId); }
+  catch(e){toast(e.message,'error');}
+}
+
+async function removeContent(courseId,contentId) {
+  if(!confirm('Remove this content?')) return;
+  try { await api('DELETE',`/api/courses/${courseId}/content/${contentId}?userId=${CU.id}`); toast('Content removed'); renderDetail(courseId); }
+  catch(e){toast(e.message,'error');}
+}
+
+async function enrollFromDetail(id) {
+  try { await api('POST',`/api/enrollments/${id}?userId=${CU.id}`); toast('Enrolled! 🎉'); renderDetail(id); }
+  catch(e){toast(e.message,'error');}
+}
+
+function backFromDetail(){ detailId=null; render(); }
+
+/* ══════════════════════════════════════════════
+   INIT — load public courses on page load
+══════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', initPublicCourses);
+</script>
+</body>
+</html>
